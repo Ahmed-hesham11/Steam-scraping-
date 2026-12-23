@@ -1,88 +1,32 @@
-
 # Steam Top 100 Sellers Scraper
 
-This project scrapes the top 100 best-selling games from the Steam store using Scrapy and displays the data through a Flask web application. The scraper extracts essential game details, including names, release dates, prices, platforms, and ratings. Data is stored and passed to Flask in real time using `scrapy-rt`, enabling dynamic updates and display within the Flask web app.
+A Scrapy spider that collects the top 100 best-selling games from the Steam store. For each game it extracts details such as the name, release date, price, platforms and rating.
 
-![Website Screenshot](brave_screenshot.png)
+**Stack:** Python 3.11, Scrapy 2.11
 
-## Table of Contents
+## Project structure
 
-- [How to Install and Run the Project](#how-to-install-and-run-the-project)
-- [Project Structure](#project-structure)
-- [Usage](#usage)
-- [Configuration](#configuration)
-- [Credits](#credits)
-- [Acknowledgments](#acknowledgments)
+- stem/: the Scrapy project
+  - stem/spiders/top_sellers.py: the top_sellers spider
+  - items.py, pipelines.py, middlewares.py, settings.py: item definitions, post-processing, middleware and settings
+  - Requirements/Requirements.txt: pinned dependencies
+- scrapy.cfg: Scrapy project configuration
+- logs/: logs from earlier runs
+- brave_screenshot.png: screenshot of the scraped output
 
-## How to Install and Run the Project
+## How to run
 
-To get started with this project locally, follow these steps to set up the environment and run the scraper and web application.
+From the repository root:
 
-### Prerequisites
+    pip install -r stem/Requirements/Requirements.txt
+    scrapy crawl top_sellers
 
-- Python 
-- Scrapy
-- Flask
-- Werkzeug
-
-### Setup
-
-1. **Clone the Repository**  
-   Clone this repository to your local machine using:
-   ```bash
-   git clone https://github.com/your-username/your-repository.git
-   ```
-
-2. **Navigate to the Project Directory**  
-   Change into the project directory:
-   ```bash
-   cd your-repository
-   ```
-
-3. **Install Dependencies**  
-   Install the required packages from `requirements.txt`:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. **Start the Flask Server**  
-   Launch the Flask application to view the data:
-   ```bash
-   python app.py
-   ```
-
-5. **Run the Scrapy Crawler**  
-   In another terminal window, run the Scrapy crawler to start scraping data:
-   ```bash
-   scrapy crawl steam_spider
-   ```
-
-The data collected by Scrapy is stored and passed to Flask in real time using `scrapy-rt`, allowing you to view the latest scraped information on the Flask web app.
-
-## Project Structure
-
-- `items.py` - Defines the data structure for the scraped items, such as `game_name`, `platform`, and `discounted_rate`.
-- `middlewares.py` - Configures the Scrapy middleware for spider and downloader operations.
-- `pipelines.py` - Processes and cleans up the items before storing them.
-- `settings.py` - Contains the Scrapy project settings, including configurations for caching and throttling.
-
-## Usage
-
-1. Open the Flask app on your local server to view the top 100 games.
-2. Run the scraper periodically or as needed to refresh the data.
+The requirements file also lists Flask and Werkzeug. The spider does not need them, and this repository contains only the scraper.
 
 ## Configuration
 
-You can adjust the scraping settings in `settings.py`, such as download delay, caching options, and the number of items scraped (limited to 100 in this setup).
+Settings such as download delay, HTTP caching and the number of items scraped are in stem/settings.py.
 
-## Credits
+## Author
 
-- **[Ahmed Hesham]** - [GitHub](https://github.com/Ahmed-hesham11) | [LinkedIn](https://www.linkedin.com/in/ahmed-hesham-76a29a285/)
-
-
-
-## Acknowledgments
-
-- Scrapy Documentation: https://docs.scrapy.org/en/latest/
-- Flask Documentation: https://flask.palletsprojects.com/en/latest/
-- Scrapy-RT Documentation: [scrapy-rt](https://github.com/your-scrapy-rt-link)
+Ahmed Hesham · [GitHub](https://github.com/Ahmed-hesham11) · [LinkedIn](https://www.linkedin.com/in/ahmed-hesham-76a29a285/)
